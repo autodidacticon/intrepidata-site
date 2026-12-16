@@ -105,6 +105,18 @@
         }
         .rotator-track { display: block; transition: transform 650ms cubic-bezier(0.65, 0, 0.35, 1); }
         .rotator-item { display: block; height: 1.25em; line-height: 1.25; white-space: nowrap; }
+        .motion-toggle {
+            display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.875rem;
+            padding: 0.3125rem 0.75rem; border-radius: 999px; cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.04);
+            color: #cbd5e1; font: inherit; font-size: 0.8125rem; font-weight: 500; line-height: 1.2;
+        }
+        .motion-toggle:hover { color: #fff; border-color: rgba(255, 255, 255, 0.4); }
+        .motion-toggle[hidden] { display: none; }
+        .motion-toggle svg { width: 0.75rem; height: 0.75rem; }
+        .motion-toggle .icon-play { display: none; }
+        .motion-toggle.is-paused .icon-play { display: block; }
+        .motion-toggle.is-paused .icon-pause { display: none; }
         .hero .lede { margin-top: 1.5rem; max-width: 40rem; font-size: clamp(1.0625rem, 2vw, 1.25rem); color: #cbd5e1; }
         .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2.25rem; }
         .lifecycle { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 3rem 0 0; padding: 0; list-style: none; }
@@ -115,9 +127,8 @@
             border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(15, 23, 42, 0.55);
             box-shadow: 0 10px 30px rgba(2, 6, 23, 0.35);
         }
-        .stack li { transition: opacity 400ms, border-color 400ms, background-color 400ms; }
-        .hero-visual.is-rotating .stack li { opacity: 0.55; }
-        .hero-visual.is-rotating .stack li.is-active { opacity: 1; border-color: rgba(147, 197, 253, 0.55); background: rgba(30, 58, 138, 0.5); }
+        .stack li { transition: border-color 400ms, background-color 400ms; }
+        .hero-visual.is-rotating .stack li.is-active { border-color: rgba(147, 197, 253, 0.55); background: rgba(30, 58, 138, 0.5); }
         .stack li:nth-child(2) { margin-left: 1.5rem; }
         .stack li:nth-child(3) { margin-left: 3rem; }
         .stack .stack-icon { grid-row: span 2; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 0.625rem; background: rgba(147, 197, 253, 0.12); color: #93c5fd; }
@@ -186,7 +197,7 @@
         .site-footer nav a:hover { color: var(--ink); }
 
         @media (max-width: 56rem) {
-            .hero-grid { grid-template-columns: 1fr; }
+            .hero-grid { grid-template-columns: minmax(0, 1fr); }
             .hero-visual { display: none; }
             .services { grid-template-columns: 1fr; }
             .logos { grid-template-columns: repeat(2, 1fr); }
@@ -243,6 +254,11 @@
                         </span>
                     </span>
                 </h1>
+                <button type="button" class="motion-toggle" aria-controls="hero-heading" hidden>
+                    <svg class="icon-pause" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="2.75" height="9" rx="0.75" fill="currentColor"/><rect x="7.25" y="1.5" width="2.75" height="9" rx="0.75" fill="currentColor"/></svg>
+                    <svg class="icon-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.75v8.5a.75.75 0 0 0 1.14.64l6.9-4.25a.75.75 0 0 0 0-1.28l-6.9-4.25A.75.75 0 0 0 3 1.75Z" fill="currentColor"/></svg>
+                    <span class="motion-toggle-label">Pause animation</span>
+                </button>
                 <p class="lede">
                     We design, deliver and operate streaming and lakehouse data platforms, define the
                     infrastructure beneath them in Terraform, and test their security with ARTEX.
@@ -429,16 +445,23 @@
 </footer>
 <script>
     // Slides the hero headline through the three practices and lights the matching card.
-    // Without JavaScript, or with reduced motion requested, the heading keeps its static text.
+    // The static, wrapping line stays in place without JavaScript, with reduced motion requested,
+    // or wherever the longest practice would not fit on one line.
     (() => {
         const title = document.querySelector('.hero-title');
-        const track = title && title.querySelector('.rotator-track');
-        if (!track || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        const items = track.children;
+        const rotator = title && title.querySelector('.rotator');
+        const track = rotator && rotator.querySelector('.rotator-track');
+        const toggle = document.querySelector('.motion-toggle');
+        if (!track || !toggle) return;
+        const items = [...track.children];
         // The last item repeats the first, so the loop wraps back to the top without a visible jump.
         const count = items.length - 1;
         const visual = document.querySelector('.hero-visual');
-        const cards = visual ? visual.querySelectorAll('.stack li') : [];
+        const cards = visual ? [...visual.querySelectorAll('.stack li')] : [];
+        const label = toggle.querySelector('.motion-toggle-label');
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let rotating = false;
+        let paused = false;
         let index = 0;
         let timer = null;
 
@@ -456,20 +479,49 @@
             index += 1;
             show(index, true);
         };
+        const stopTimer = () => { clearInterval(timer); timer = null; };
+        const startTimer = () => {
+            if (rotating && !paused && !document.hidden && !timer) timer = setInterval(advance, 2600);
+        };
         track.addEventListener('transitionend', () => {
             if (index === count) {
                 index = 0;
                 show(0, false);
             }
         });
-        const start = () => { if (!timer) timer = setInterval(advance, 2600); };
-        const stop = () => { clearInterval(timer); timer = null; };
-        document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
 
-        title.classList.add('is-rotating');
-        if (visual) visual.classList.add('is-rotating');
-        show(0, false);
-        start();
+        const update = () => {
+            let fits = false;
+            if (!reduceMotion.matches) {
+                // The slider has a width only while shown, so it is shown to be measured.
+                title.classList.add('is-rotating');
+                fits = items.every(item => item.scrollWidth <= rotator.clientWidth);
+            }
+            title.classList.toggle('is-rotating', fits);
+            if (visual) visual.classList.toggle('is-rotating', fits);
+            toggle.hidden = !fits;
+            if (fits && !rotating) {
+                index = 0;
+                show(0, false);
+            }
+            rotating = fits;
+            if (rotating) startTimer(); else stopTimer();
+        };
+
+        toggle.addEventListener('click', () => {
+            paused = !paused;
+            toggle.classList.toggle('is-paused', paused);
+            label.textContent = paused ? 'Play animation' : 'Pause animation';
+            if (paused) stopTimer(); else startTimer();
+        });
+        document.addEventListener('visibilitychange', () => (document.hidden ? stopTimer() : startTimer()));
+        reduceMotion.addEventListener('change', update);
+        let resizeFrame = 0;
+        window.addEventListener('resize', () => {
+            cancelAnimationFrame(resizeFrame);
+            resizeFrame = requestAnimationFrame(update);
+        });
+        update();
     })();
 </script>
 </body>
