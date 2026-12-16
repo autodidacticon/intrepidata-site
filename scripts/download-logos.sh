@@ -12,6 +12,12 @@ curl -L "https://github.com/apache/spark-website/raw/asf-site/images/spark-logo-
 # Download Flink logo
 curl -L "https://raw.githubusercontent.com/apache/flink/master/docs/static/flink-header-logo.svg" -o dist/logos/flink.svg
 
+# Download Apache Beam logo
+curl -L "https://raw.githubusercontent.com/apache/beam/master/website/www/site/static/images/logos/full-color/name-right/beam-logo-full-color-name-right.svg" -o dist/logos/beam.svg
+
+# Download Apache Iceberg logo
+curl -L "https://raw.githubusercontent.com/apache/iceberg/main/site/docs/assets/images/Iceberg-logo.png" -o dist/logos/iceberg.png
+
 # Download Delta Lake logo
 curl -L "https://github.com/apache/spark-website/raw/asf-site/images/delta-lake-logo.png" -o dist/logos/delta.png
 
