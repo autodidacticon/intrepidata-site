@@ -7,16 +7,17 @@ failed=0
 
 # Saves to a temporary file and replaces the logo only after a complete, successful download,
 # so an HTTP error page or a cut-off transfer never overwrites a working logo.
+# mktemp creates the file readable by its owner only; the logos are public web assets, so the
+# file gets the usual 644 mode before it replaces one.
 download() {
     local url=$1 dest=$2 tmp
     tmp=$(mktemp "$dest.XXXXXX") || { failed=1; return; }
-    if curl -fsSL "$url" -o "$tmp"; then
-        mv "$tmp" "$dest"
-    else
-        rm -f "$tmp"
-        echo "Failed to download $url; kept the existing $dest" >&2
-        failed=1
+    if curl -fsSL "$url" -o "$tmp" && chmod 644 "$tmp" && mv -f "$tmp" "$dest"; then
+        return
     fi
+    rm -f "$tmp"
+    echo "Failed to refresh $dest from $url; kept the existing file" >&2
+    failed=1
 }
 
 # Download Kafka logo
