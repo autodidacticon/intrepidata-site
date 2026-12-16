@@ -1,0 +1,54 @@
+Logos on the Intrepidata homepage
+
+The logo files in this folder are unmodified copies from Apache Software
+Foundation repositories, which distribute them under the Apache License,
+Version 2.0. A copy of the license is in LICENSE.txt in this folder.
+
+Apache, Apache Kafka, Apache Spark, Apache Flink, Apache Beam, Apache Iceberg,
+and their project logos are trademarks or registered trademarks of The Apache
+Software Foundation. The license grants no rights to these trademarks.
+
+Sources
+-------
+
+kafka.png    https://github.com/apache/spark-website  images/kafka.png
+spark.png    https://github.com/apache/spark-website  images/spark-logo-trademark.png
+delta.png    https://github.com/apache/spark-website  images/delta-lake-logo.png
+flink.svg    https://github.com/apache/flink  docs/static/flink-header-logo.svg
+beam.svg     https://github.com/apache/beam  website/www/site/static/images/logos/full-color/name-right/beam-logo-full-color-name-right.svg
+iceberg.png  https://github.com/apache/iceberg  site/docs/assets/images/Iceberg-logo.png
+
+Attribution notices
+-------------------
+
+From the NOTICE file of Apache Flink:
+
+Apache Flink
+Copyright 2014-2026 The Apache Software Foundation
+
+This product includes software developed at
+The Apache Software Foundation (http://www.apache.org/).
+
+From the NOTICE file of Apache Beam:
+
+Apache Beam
+Copyright 2016-2018 The Apache Software Foundation
+
+This product includes software developed at
+The Apache Software Foundation (http://www.apache.org/).
+
+Based on source code originally developed by
+Google (http://www.google.com/).
+
+This product includes software developed at
+Google (http://www.google.com/).
+
+From the NOTICE file of Apache Iceberg:
+
+Apache Iceberg
+Copyright 2017-2026 The Apache Software Foundation
+
+This product includes software developed at
+The Apache Software Foundation (http://www.apache.org/).
+
+The apache/spark-website repository has no NOTICE file.

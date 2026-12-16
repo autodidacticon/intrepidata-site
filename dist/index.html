@@ -179,10 +179,14 @@
         .covers li, .contact-card { overflow-wrap: anywhere; }
 
         .logos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 2.5rem 0 0; padding: 0; list-style: none; }
-        .logos li { display: grid; place-items: center; height: 7.5rem; padding: 1rem 1.5rem; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+        .logos li { display: grid; height: 7.5rem; }
+        .logos a { display: grid; place-items: center; padding: 1rem 1.5rem; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+        .logos a:hover { border-color: var(--accent); }
+        .logos a:focus-visible { border-radius: var(--radius); }
         .logos img { width: 100%; max-width: 11rem; height: 4.5rem; object-fit: contain; }
         /* kafka.png and delta.png carry wide transparent margins; scaling them matches their visible size to the other logos. */
         .logos img.scaled { transform: scale(1.35); }
+        .logo-credit { max-width: 48rem; margin-top: 1.5rem; color: var(--muted); font-size: 0.8125rem; text-wrap: pretty; }
 
         .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin: 3rem 0 0; padding: 0; list-style: none; counter-reset: step; }
         .steps li { position: relative; padding-top: 1.25rem; border-top: 2px solid var(--line); counter-increment: step; }
@@ -435,13 +439,14 @@
                 <p>Design and implementation for Apache Kafka, Apache Spark, Apache Flink, Apache Beam, Apache Iceberg, Delta Lake and more.</p>
             </div>
             <ul class="logos">
-                <li><img class="scaled" src="./logos/kafka.png" alt="Apache Kafka logo" width="332" height="180"/></li>
-                <li><img src="./logos/spark.png" alt="Apache Spark logo" width="376" height="200"/></li>
-                <li><img src="./logos/flink.svg" alt="Apache Flink logo" width="427" height="220"/></li>
-                <li><img src="./logos/beam.svg" alt="Apache Beam logo" width="394" height="148"/></li>
-                <li><img src="./logos/iceberg.png" alt="Apache Iceberg logo" width="800" height="218"/></li>
-                <li><img class="scaled" src="./logos/delta.png" alt="Delta Lake logo" width="332" height="180"/></li>
+                <li><a href="https://kafka.apache.org/"><img class="scaled" src="./logos/kafka.png" alt="Apache Kafka logo" width="332" height="180"/></a></li>
+                <li><a href="https://spark.apache.org/"><img src="./logos/spark.png" alt="Apache Spark logo" width="376" height="200"/></a></li>
+                <li><a href="https://flink.apache.org/"><img src="./logos/flink.svg" alt="Apache Flink logo" width="427" height="220"/></a></li>
+                <li><a href="https://beam.apache.org/"><img src="./logos/beam.svg" alt="Apache Beam logo" width="394" height="148"/></a></li>
+                <li><a href="https://iceberg.apache.org/"><img src="./logos/iceberg.png" alt="Apache Iceberg logo" width="800" height="218"/></a></li>
+                <li><a href="https://delta.io/"><img class="scaled" src="./logos/delta.png" alt="Delta Lake logo" width="332" height="180"/></a></li>
             </ul>
+            <p class="logo-credit">Apache, Apache Kafka, Apache Spark, Apache Flink, Apache Beam, Apache Iceberg, and their project logos are trademarks or registered trademarks of The Apache Software Foundation. The logo files are distributed under the <a href="./logos/LICENSE.txt">Apache License 2.0</a> with these <a href="./logos/NOTICE.txt">notices</a>.</p>
         </div>
     </section>
 
