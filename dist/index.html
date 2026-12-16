@@ -3,12 +3,12 @@
 <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Intrepidata | Bespoke data engineering, infrastructure and security</title>
-    <meta name="description" content="Intrepidata designs, implements, delivers and operates data platforms on Apache Kafka, Apache Spark, Apache Flink and Delta Lake, with infrastructure as code in Terraform and security testing with ARTEX."/>
+    <title>Intrepidata | Bespoke security, observability, data engineering and infrastructure</title>
+    <meta name="description" content="Intrepidata puts security first: penetration testing with ARTEX, observability, data platforms on Apache Kafka, Apache Spark, Apache Flink and Delta Lake, and infrastructure as code in Terraform."/>
     <meta name="theme-color" content="#0b1220"/>
     <meta property="og:type" content="website"/>
-    <meta property="og:title" content="Intrepidata | Bespoke data engineering, infrastructure and security"/>
-    <meta property="og:description" content="Data engineering, infrastructure as code with Terraform, and security testing with ARTEX."/>
+    <meta property="og:title" content="Intrepidata | Bespoke security, observability, data engineering and infrastructure"/>
+    <meta property="og:description" content="Security testing with ARTEX, observability, data engineering, and infrastructure as code with Terraform."/>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg"/>
     <style>
         :root {
@@ -130,8 +130,9 @@
         }
         .stack li { transition: border-color 400ms, background-color 400ms; }
         .hero-visual.is-rotating .stack li.is-active { border-color: rgba(147, 197, 253, 0.55); background: rgba(30, 58, 138, 0.5); }
-        .stack li:nth-child(2) { margin-left: 1.5rem; }
-        .stack li:nth-child(3) { margin-left: 3rem; }
+        .stack li:nth-child(2) { margin-left: 1.25rem; }
+        .stack li:nth-child(3) { margin-left: 2.5rem; }
+        .stack li:nth-child(4) { margin-left: 3.75rem; }
         .stack .stack-icon { grid-row: span 2; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 0.625rem; background: rgba(147, 197, 253, 0.12); color: #93c5fd; }
         .stack .stack-icon svg { width: 1.375rem; height: 1.375rem; }
         .stack strong { color: #fff; font-size: 1rem; font-weight: 600; }
@@ -164,6 +165,16 @@
         .service .tools { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: auto 0 0; padding: 0.5rem 0 0; list-style: none; }
         .service .tools li { padding: 0.25rem 0.625rem; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--ink-2); font-size: 0.8125rem; font-weight: 500; }
         .service .tools li.key { background: var(--accent-soft); border-color: #bfdbfe; color: var(--accent-strong); font-weight: 600; }
+        .service-lead {
+            grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem 3rem;
+            border-color: #bfdbfe; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 32px rgba(37, 99, 235, 0.08);
+        }
+        .service-main { display: flex; flex-direction: column; gap: 1rem; }
+        .covers { padding: 1.5rem; border: 1px solid var(--line); border-radius: 0.75rem; background: var(--surface); }
+        .covers h4 { margin: 0; color: var(--ink); font-size: 1rem; font-weight: 650; line-height: 1.3; letter-spacing: -0.01em; }
+        .covers ul { display: grid; gap: 0.875rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+        .covers li { padding-left: 1rem; border-left: 2px solid #93c5fd; color: var(--muted); font-size: 0.9375rem; }
+        .covers strong { color: var(--ink); font-weight: 600; }
 
         .logos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 2.5rem 0 0; padding: 0; list-style: none; }
         .logos li { display: grid; place-items: center; height: 7.5rem; padding: 1rem 1.5rem; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
@@ -201,6 +212,7 @@
             .hero-grid { grid-template-columns: minmax(0, 1fr); }
             .hero-visual { display: none; }
             .services { grid-template-columns: 1fr; }
+            .service-lead { grid-template-columns: minmax(0, 1fr); }
             .logos { grid-template-columns: repeat(2, 1fr); }
             .steps { grid-template-columns: repeat(2, 1fr); }
             .contact-card { grid-template-columns: 1fr; }
@@ -245,13 +257,14 @@
             <div>
                 <h1 id="hero-heading" class="hero-title">
                     <span class="title-lead">Bespoke:</span>
-                    <span class="practices">data engineering, infrastructure, security.</span>
+                    <span class="practices">security, observability, data engineering, infrastructure.</span>
                     <span class="rotator" aria-hidden="true">
                         <span class="rotator-track">
+                            <span class="rotator-item">security</span>
+                            <span class="rotator-item">observability</span>
                             <span class="rotator-item">data engineering</span>
                             <span class="rotator-item">infrastructure</span>
                             <span class="rotator-item">security</span>
-                            <span class="rotator-item">data engineering</span>
                         </span>
                     </span>
                 </h1>
@@ -261,8 +274,8 @@
                     <span class="motion-toggle-label">Pause animation</span>
                 </button>
                 <p class="lede">
-                    We design, deliver and operate streaming and lakehouse data platforms, define the
-                    infrastructure beneath them in Terraform, and test their security with ARTEX.
+                    Security comes first. We test it with ARTEX and build it into the observability,
+                    data platforms and Terraform infrastructure we design, deliver and operate.
                 </p>
                 <div class="hero-actions">
                     <a class="btn btn-primary" href="mailto:info@intrepidata.io">Email us</a>
@@ -279,6 +292,20 @@
                 <ul class="stack">
                     <li>
                         <span class="stack-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+                        </span>
+                        <strong>Security</strong>
+                        <span>ARTEX penetration testing</span>
+                    </li>
+                    <li>
+                        <span class="stack-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>
+                        </span>
+                        <strong>Observability</strong>
+                        <span>Metrics, logs, traces</span>
+                    </li>
+                    <li>
+                        <span class="stack-icon">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg>
                         </span>
                         <strong>Data engineering</strong>
@@ -291,13 +318,6 @@
                         <strong>Infrastructure</strong>
                         <span>Terraform, as code</span>
                     </li>
-                    <li>
-                        <span class="stack-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
-                        </span>
-                        <strong>Security</strong>
-                        <span>ARTEX penetration testing</span>
-                    </li>
                 </ul>
             </div>
         </div>
@@ -308,9 +328,56 @@
             <div class="section-head">
                 <span class="eyebrow">Services</span>
                 <h2 id="services-heading">What we do</h2>
-                <p>Three practices that cover a data platform end to end. Engage us for one of them or all three.</p>
+                <p>Four practices for a data platform, led by security. Engage us for one of them or all four.</p>
             </div>
             <ul class="services">
+                <li class="service service-lead">
+                    <div class="service-main">
+                        <span class="service-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3Z"/>
+                                <path d="m9 12 2 2 4-4"/>
+                            </svg>
+                        </span>
+                        <h3>Security</h3>
+                        <p>
+                            Authorized penetration testing with ARTEX, an AI-driven testing platform. Tests stay
+                            inside an agreed scope behind human approval, and each finding comes with the captured
+                            traffic that proves it and guidance to fix it.
+                        </p>
+                        <ul class="tools" aria-label="Security tools and work">
+                            <li class="key">ARTEX</li>
+                            <li>Penetration testing</li>
+                            <li>Remediation</li>
+                        </ul>
+                    </div>
+                    <div class="covers">
+                        <h4>Security runs through every practice</h4>
+                        <ul>
+                            <li><strong>Observability</strong> shows who accessed what, and alerts when something looks wrong.</li>
+                            <li><strong>Data engineering</strong> decides where sensitive data flows, who can read it and how long it is kept.</li>
+                            <li><strong>Infrastructure</strong> turns access, networks and encryption into reviewed Terraform code, the same in every environment.</li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="service">
+                    <span class="service-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 12h4l3-7 4 14 3-7h4"/>
+                        </svg>
+                    </span>
+                    <h3>Observability</h3>
+                    <p>
+                        Metrics, logs and traces across your pipelines and infrastructure, with dashboards and
+                        alerts that show how the platform behaves and who is using it.
+                    </p>
+                    <ul class="tools" aria-label="Observability signals">
+                        <li>Metrics</li>
+                        <li>Logs</li>
+                        <li>Traces</li>
+                        <li>Alerts</li>
+                    </ul>
+                </li>
                 <li class="service">
                     <span class="service-icon" aria-hidden="true">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
@@ -350,25 +417,6 @@
                         <li>Environments</li>
                     </ul>
                 </li>
-                <li class="service">
-                    <span class="service-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3Z"/>
-                            <path d="m9 12 2 2 4-4"/>
-                        </svg>
-                    </span>
-                    <h3>Security</h3>
-                    <p>
-                        Authorized penetration testing with ARTEX, an AI-driven testing platform. Tests stay
-                        inside an agreed scope behind human approval, and each finding comes with the captured
-                        traffic that proves it and guidance to fix it.
-                    </p>
-                    <ul class="tools" aria-label="Security tools and work">
-                        <li class="key">ARTEX</li>
-                        <li>Penetration testing</li>
-                        <li>Remediation</li>
-                    </ul>
-                </li>
             </ul>
         </div>
     </section>
@@ -403,7 +451,7 @@
                 </li>
                 <li>
                     <h3>Implementation</h3>
-                    <p>Pipelines, Terraform code and security controls built and tested together.</p>
+                    <p>Security controls, pipelines, Terraform code and monitoring built and tested together.</p>
                 </li>
                 <li>
                     <h3>Delivery</h3>
@@ -411,7 +459,7 @@
                 </li>
                 <li>
                     <h3>Operations</h3>
-                    <p>Platforms monitored, tuned and retested as they grow.</p>
+                    <p>Platforms observed, tuned and retested as they grow.</p>
                 </li>
             </ol>
         </div>
@@ -423,7 +471,7 @@
                 <div>
                     <h2 id="contact-heading">Contact us</h2>
                     <p>
-                        Tell us about your data platform, infrastructure or security needs.
+                        Tell us about your security, observability, data platform or infrastructure needs.
                         Contact us for more information.
                     </p>
                 </div>
@@ -445,7 +493,7 @@
     </div>
 </footer>
 <script>
-    // Slides the hero headline through the three practices and lights the matching card.
+    // Slides the hero headline through the practices and lights the matching card.
     // The static, wrapping line stays in place without JavaScript, with reduced motion requested,
     // or wherever the longest practice would not fit on one line.
     (() => {
