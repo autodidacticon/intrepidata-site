@@ -93,7 +93,8 @@
         .hero .wrap { position: relative; padding-block: clamp(4rem, 9vw, 6.5rem); }
         .hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr); align-items: center; gap: 3rem; }
         .eyebrow { display: inline-block; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #93c5fd; }
-        .hero-title { color: #fff; font-size: clamp(2.5rem, 6.5vw, 4.25rem); font-weight: 650; line-height: 1.1; letter-spacing: -0.035em; }
+        /* The static line may break a word that cannot fit, as with enlarged text on a narrow phone; the sliding words keep nowrap, so the slide never breaks one. */
+        .hero-title { color: #fff; font-size: clamp(2.5rem, 6.5vw, 4.25rem); font-weight: 650; line-height: 1.1; letter-spacing: -0.035em; overflow-wrap: break-word; }
         .hero-title .title-lead { display: block; }
         .hero-title .practices { display: block; color: #93c5fd; }
         .hero-title .rotator { display: none; }
