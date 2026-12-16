@@ -175,6 +175,8 @@
         .covers ul { display: grid; gap: 0.875rem; margin: 1rem 0 0; padding: 0; list-style: none; }
         .covers li { padding-left: 1rem; border-left: 2px solid #93c5fd; color: var(--muted); font-size: 0.9375rem; }
         .covers strong { color: var(--ink); font-weight: 600; }
+        /* With enlarged text on a small phone a single word can be wider than these nested panels; it breaks rather than running past the edge. */
+        .covers li, .contact-card { overflow-wrap: anywhere; }
 
         .logos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 2.5rem 0 0; padding: 0; list-style: none; }
         .logos li { display: grid; place-items: center; height: 7.5rem; padding: 1rem 1.5rem; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
@@ -223,6 +225,10 @@
             .logos li { height: 6rem; }
             .logos img { height: 3.5rem; }
             .hero-actions .btn { flex: 1 1 100%; }
+            .service { padding: 1.25rem; }
+            .covers { padding: 1rem; }
+            .covers li { padding-left: 0.75rem; }
+            .contact-card { padding: 1.5rem; }
             .lifecycle { margin-top: 2rem; }
         }
     </style>
