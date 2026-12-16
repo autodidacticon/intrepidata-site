@@ -2,81 +2,408 @@
 <html lang="en">
 <head>
     <meta charset="utf-8"/>
-    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-    <title>
-        Intrepidata
-    </title>
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <script src="https://cdn.tailwindcss.com">
-    </script>
-</head>
-<body class="bg-white text-black font-sans">
-<div class="max-w-screen-lg mx-auto text-center py-16">
-    <!-- Logo -->
-    <div class="flex justify-center">
-        <!--    <div class="ml-4">-->
-        <!--     <img alt="Intrepidata logo" class="h-16 w-16" src="https://placehold.co/64x64"/>-->
-        <!--    </div>-->
-        <div class="ml-2 text-lg font-semibold flex items-center">
-            Intrepidata
-        </div>
-    </div>
-    <!-- Main Heading -->
-    <h1 class="text-4xl font-light mt-8">
-        bespoke data engineering
-    </h1>
-    <p class="text-lg font-light mt-2">
-        design, implementation, delivery, operations
-    </p>
-    <!-- Logos Section -->
-    <div class="flex justify-center items-center mt-12 space-x-12">
-        <div class="text-center">
-            <img src="./logos/kafka.png" 
-                 alt="Kafka logo" 
-                 class="h-32 w-32 mx-auto object-contain"/>
-        </div>
-        <div class="text-center">
-            <img src="./logos/spark.png" 
-                 alt="Apache Spark logo" 
-                 class="h-32 w-32 mx-auto object-contain"/>
-        </div>
-        <div class="text-center">
-            <img src="./logos/flink.svg" 
-                 alt="Flink logo" 
-                 class="h-32 w-32 mx-auto object-contain"/>
-        </div>
-    </div>
-    <!-- Delta Lake Section -->
-    <div class="mt-12">
-        <img src="./logos/delta.png" 
-             alt="Delta Lake logo" 
-             class="h-32 w-32 mx-auto object-contain"/>
-    </div>
-</div>
-<!-- Contact Section -->
-<section id="contact" class="py-10 bg-white">
-    <div class="max-w-screen-md mx-auto px-4">
-        <h2 class="text-3xl font-bold text-gray-800 mb-4">Contact Us</h2>
-        <p class="text-gray-600 mb-8">
-            We offer a range of data engineering services, to include design and implementation for technologies including Apache Kafka, Apache Spark, Apache Flink, Delta Lake, and more.
-            Contact us for more information.
-        </p>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Intrepidata | Bespoke data engineering, security and infrastructure</title>
+    <meta name="description" content="Intrepidata designs, implements, delivers and operates data platforms on Apache Kafka, Apache Spark, Apache Flink and Delta Lake, with security testing using ARTEX and infrastructure as code with Terraform."/>
+    <meta name="theme-color" content="#0b1220"/>
+    <meta property="og:type" content="website"/>
+    <meta property="og:title" content="Intrepidata | Bespoke data engineering, security and infrastructure"/>
+    <meta property="og:description" content="Data engineering, security testing with ARTEX, and infrastructure as code with Terraform."/>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg"/>
+    <style>
+        :root {
+            color-scheme: light;
+            --ink: #0b1220;
+            --ink-2: #1f2937;
+            --muted: #4b5563;
+            --line: #e5e7eb;
+            --surface: #f8fafc;
+            --accent: #2563eb;
+            --accent-strong: #1d4ed8;
+            --accent-soft: #eff6ff;
+            --radius: 0.875rem;
+            --wrap: 72rem;
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+        body {
+            margin: 0;
+            background: #fff;
+            color: var(--ink-2);
+            font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+        img, svg { display: block; max-width: 100%; }
+        a { color: var(--accent-strong); text-underline-offset: 0.2em; }
+        a:hover { color: #1e3a8a; }
+        :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 0.25rem; }
+        h1, h2, h3 { color: var(--ink); line-height: 1.15; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+        p { margin: 0; text-wrap: pretty; }
 
-        <!-- Contact Link -->
-        <div class="text-center">
-            <a href="mailto:info@intrepidata.io" 
-               class="inline-flex items-center px-4 py-2 bg-blue-600 text-white text-sm font-semibold rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
-                Email Us
-            </a>
-        </div>
-    </div>
-</section>
-<footer class="border-t border-gray-200 py-6">
-    <nav aria-label="Footer" class="max-w-screen-md mx-auto px-4 text-center text-sm text-gray-600">
-        <a href="./privacy-policy/" class="underline hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
-            Privacy Policy
+        .wrap { width: min(100% - 3rem, var(--wrap)); margin-inline: auto; }
+        .skip-link { position: absolute; left: 1rem; top: -5rem; z-index: 20; background: #fff; padding: 0.5rem 1rem; border-radius: 0.5rem; }
+        .skip-link:focus { top: 1rem; }
+
+        .site-header {
+            position: sticky; top: 0; z-index: 10;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: saturate(180%) blur(12px);
+            -webkit-backdrop-filter: saturate(180%) blur(12px);
+            border-bottom: 1px solid var(--line);
+        }
+        .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: 4rem; }
+        .brand { display: inline-flex; align-items: center; gap: 0.625rem; color: var(--ink); font-weight: 650; font-size: 1.125rem; text-decoration: none; letter-spacing: -0.01em; }
+        .brand:hover { color: var(--ink); }
+        .brand-mark { width: 2rem; height: 2rem; }
+        .site-nav { display: flex; align-items: center; gap: 1.75rem; }
+        .site-nav ul { display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
+        .site-nav ul a { color: var(--muted); text-decoration: none; font-size: 0.9375rem; font-weight: 500; }
+        .site-nav ul a:hover { color: var(--ink); }
+
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+            padding: 0.6875rem 1.125rem; border-radius: 0.625rem;
+            font-size: 0.9375rem; font-weight: 600; line-height: 1.2; text-decoration: none;
+            border: 1px solid transparent; transition: background-color 150ms, border-color 150ms, color 150ms;
+        }
+        .btn-primary { background: var(--accent); color: #fff; }
+        .btn-primary:hover { background: var(--accent-strong); color: #fff; }
+        .btn-ghost { color: #e5e7eb; border-color: rgba(255, 255, 255, 0.28); }
+        .btn-ghost:hover { color: #fff; border-color: rgba(255, 255, 255, 0.6); }
+        .btn-small { padding: 0.5rem 0.875rem; font-size: 0.875rem; }
+
+        .hero {
+            position: relative; overflow: hidden; color: #cbd5e1;
+            background:
+                radial-gradient(60rem 30rem at 85% -10%, rgba(37, 99, 235, 0.45), transparent 60%),
+                radial-gradient(40rem 24rem at -10% 110%, rgba(14, 165, 233, 0.22), transparent 60%),
+                var(--ink);
+        }
+        .hero::before {
+            content: ""; position: absolute; inset: 0; pointer-events: none;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 48px 48px;
+            mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
+            -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
+        }
+        .hero .wrap { position: relative; padding-block: clamp(4rem, 9vw, 6.5rem); }
+        .hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr); align-items: center; gap: 3rem; }
+        .eyebrow { display: inline-block; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #93c5fd; }
+        .hero h1 { margin-top: 1rem; max-width: 18ch; color: #fff; font-size: clamp(2.5rem, 6.5vw, 4.25rem); font-weight: 650; letter-spacing: -0.035em; }
+        .hero h1 span { color: #93c5fd; }
+        .hero .lede { margin-top: 1.5rem; max-width: 40rem; font-size: clamp(1.0625rem, 2vw, 1.25rem); color: #cbd5e1; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2.25rem; }
+        .lifecycle { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 3rem 0 0; padding: 0; list-style: none; }
+        .stack { display: grid; gap: 0.875rem; margin: 0; padding: 0; list-style: none; }
+        .stack li {
+            display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0.25rem 1rem;
+            padding: 1.125rem 1.25rem; border-radius: var(--radius);
+            border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(15, 23, 42, 0.55);
+            box-shadow: 0 10px 30px rgba(2, 6, 23, 0.35);
+        }
+        .stack li:nth-child(2) { margin-left: 1.5rem; }
+        .stack li:nth-child(3) { margin-left: 3rem; }
+        .stack .stack-icon { grid-row: span 2; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 0.625rem; background: rgba(147, 197, 253, 0.12); color: #93c5fd; }
+        .stack .stack-icon svg { width: 1.375rem; height: 1.375rem; }
+        .stack strong { color: #fff; font-size: 1rem; font-weight: 600; }
+        .stack span:last-child { color: #94a3b8; font-size: 0.875rem; }
+        .lifecycle li {
+            padding: 0.375rem 0.75rem; border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.04);
+            color: #e2e8f0; font-size: 0.875rem;
+        }
+
+        .section { padding-block: clamp(4rem, 9vw, 6.5rem); }
+        /* Keeps anchored sections clear of the sticky header, which is 4rem tall. */
+        main section[id] { scroll-margin-top: 4rem; }
+        .section-alt { background: var(--surface); border-block: 1px solid var(--line); }
+        .section-head { max-width: 46rem; }
+        .section-head .eyebrow { color: var(--accent-strong); }
+        .section-head h2 { margin-top: 0.75rem; font-size: clamp(1.875rem, 4vw, 2.5rem); font-weight: 650; }
+        .section-head p { margin-top: 1rem; color: var(--muted); font-size: 1.0625rem; }
+
+        .services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin: 3rem 0 0; padding: 0; list-style: none; }
+        .service {
+            display: flex; flex-direction: column; gap: 1rem;
+            padding: 1.75rem; border: 1px solid var(--line); border-radius: var(--radius); background: #fff;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+        }
+        .service-icon { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 0.75rem; background: var(--accent-soft); color: var(--accent-strong); }
+        .service-icon svg { width: 1.5rem; height: 1.5rem; }
+        .service h3 { font-size: 1.25rem; font-weight: 650; }
+        .service p { color: var(--muted); }
+        .service .tools { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: auto 0 0; padding: 0.5rem 0 0; list-style: none; }
+        .service .tools li { padding: 0.25rem 0.625rem; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--ink-2); font-size: 0.8125rem; font-weight: 500; }
+        .service .tools li.key { background: var(--accent-soft); border-color: #bfdbfe; color: var(--accent-strong); font-weight: 600; }
+
+        .logos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 2.5rem 0 0; padding: 0; list-style: none; }
+        .logos li { display: grid; place-items: center; height: 7.5rem; padding: 1rem 1.5rem; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+        .logos img { width: 100%; max-width: 11rem; height: 4.5rem; object-fit: contain; }
+        /* kafka.png and delta.png carry wide transparent margins; scaling them matches their visible size to the other logos. */
+        .logos img.scaled { transform: scale(1.35); }
+
+        .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin: 3rem 0 0; padding: 0; list-style: none; counter-reset: step; }
+        .steps li { position: relative; padding-top: 1.25rem; border-top: 2px solid var(--line); counter-increment: step; }
+        .steps li::before { content: counter(step, decimal-leading-zero); display: block; color: var(--accent-strong); font-size: 0.875rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+        .steps li:first-child { border-top-color: var(--accent); }
+        .steps h3 { margin-top: 0.5rem; font-size: 1.125rem; font-weight: 650; }
+        .steps p { margin-top: 0.5rem; color: var(--muted); font-size: 0.9375rem; }
+
+        #contact { padding-top: 0; scroll-margin-top: 5.5rem; }
+        .contact-card {
+            display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2rem;
+            padding: clamp(2rem, 5vw, 3.5rem); border-radius: 1.25rem; color: #cbd5e1;
+            background:
+                radial-gradient(36rem 18rem at 100% 0%, rgba(37, 99, 235, 0.5), transparent 65%),
+                var(--ink);
+        }
+        .contact-card h2 { color: #fff; font-size: clamp(1.75rem, 4vw, 2.25rem); font-weight: 650; }
+        .contact-card p { margin-top: 0.75rem; max-width: 36rem; font-size: 1.0625rem; }
+        .contact-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+        .contact-actions .address { color: #e2e8f0; font-size: 0.9375rem; }
+        .contact-actions .address a { color: #bfdbfe; }
+
+        .site-footer { border-top: 1px solid var(--line); }
+        .site-footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.75rem; font-size: 0.875rem; color: var(--muted); }
+        .site-footer nav a { color: var(--muted); }
+        .site-footer nav a:hover { color: var(--ink); }
+
+        @media (max-width: 56rem) {
+            .hero-grid { grid-template-columns: 1fr; }
+            .hero-visual { display: none; }
+            .services { grid-template-columns: 1fr; }
+            .logos { grid-template-columns: repeat(2, 1fr); }
+            .steps { grid-template-columns: repeat(2, 1fr); }
+            .contact-card { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 40rem) {
+            .site-nav ul { display: none; }
+            .steps { grid-template-columns: 1fr; }
+            .logos li { height: 6rem; }
+            .logos img { height: 3.5rem; }
+            .hero-actions .btn { flex: 1 1 100%; }
+            .hero .eyebrow { font-size: 0.75rem; letter-spacing: 0.04em; }
+            .lifecycle { margin-top: 2rem; }
+        }
+    </style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+    <div class="wrap">
+        <a class="brand" href="./" aria-label="Intrepidata home">
+            <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+                <rect width="32" height="32" rx="7" fill="#0b1220"/>
+                <text x="50%" y="50%" dominant-baseline="central" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-weight="700" font-size="19">I</text>
+            </svg>
+            Intrepidata
         </a>
-    </nav>
+        <nav class="site-nav" aria-label="Primary">
+            <ul>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#technologies">Technologies</a></li>
+                <li><a href="#approach">Approach</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a class="btn btn-primary btn-small" href="mailto:info@intrepidata.io">Email us</a>
+        </nav>
+    </div>
+</header>
+
+<main id="main">
+    <section class="hero" aria-labelledby="hero-heading">
+        <div class="wrap hero-grid">
+            <div>
+                <span class="eyebrow">Data engineering &middot; Security &middot; Infrastructure</span>
+                <h1 id="hero-heading">Bespoke data engineering, <span>secured and built as code.</span></h1>
+                <p class="lede">
+                    We design, deliver and operate streaming and lakehouse data platforms, test their
+                    security with ARTEX, and define the infrastructure beneath them in Terraform.
+                </p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="mailto:info@intrepidata.io">Email us</a>
+                    <a class="btn btn-ghost" href="#services">Explore services</a>
+                </div>
+                <ul class="lifecycle" aria-label="What we cover">
+                    <li>Design</li>
+                    <li>Implementation</li>
+                    <li>Delivery</li>
+                    <li>Operations</li>
+                </ul>
+            </div>
+            <div class="hero-visual" aria-hidden="true">
+                <ul class="stack">
+                    <li>
+                        <span class="stack-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+                        </span>
+                        <strong>Security</strong>
+                        <span>ARTEX penetration testing</span>
+                    </li>
+                    <li>
+                        <span class="stack-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg>
+                        </span>
+                        <strong>Data engineering</strong>
+                        <span>Kafka, Spark, Flink, Delta Lake</span>
+                    </li>
+                    <li>
+                        <span class="stack-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg>
+                        </span>
+                        <strong>Infrastructure</strong>
+                        <span>Terraform, as code</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="section" aria-labelledby="services-heading">
+        <div class="wrap">
+            <div class="section-head">
+                <span class="eyebrow">Services</span>
+                <h2 id="services-heading">What we do</h2>
+                <p>Three practices that cover a data platform end to end. Engage us for one of them or all three.</p>
+            </div>
+            <ul class="services">
+                <li class="service">
+                    <span class="service-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <ellipse cx="12" cy="5" rx="8" ry="3"/>
+                            <path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/>
+                            <path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/>
+                        </svg>
+                    </span>
+                    <h3>Data engineering</h3>
+                    <p>
+                        Streaming and batch pipelines, lakehouse storage and the operations that keep them
+                        running, designed around your data and workloads.
+                    </p>
+                    <ul class="tools" aria-label="Data engineering technologies">
+                        <li class="key">Apache Kafka</li>
+                        <li class="key">Apache Spark</li>
+                        <li class="key">Apache Flink</li>
+                        <li class="key">Delta Lake</li>
+                    </ul>
+                </li>
+                <li class="service">
+                    <span class="service-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3Z"/>
+                            <path d="m9 12 2 2 4-4"/>
+                        </svg>
+                    </span>
+                    <h3>Security</h3>
+                    <p>
+                        Authorized penetration testing with ARTEX, an AI-driven testing platform. Tests stay
+                        inside an agreed scope behind human approval, and each finding comes with the captured
+                        traffic that proves it and guidance to fix it.
+                    </p>
+                    <ul class="tools" aria-label="Security tools and work">
+                        <li class="key">ARTEX</li>
+                        <li>Penetration testing</li>
+                        <li>Remediation</li>
+                    </ul>
+                </li>
+                <li class="service">
+                    <span class="service-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z"/>
+                            <path d="m3 12 9 4.5 9-4.5"/>
+                            <path d="m3 16.5 9 4.5 9-4.5"/>
+                        </svg>
+                    </span>
+                    <h3>Infrastructure</h3>
+                    <p>
+                        Infrastructure as code with Terraform: versioned modules, reviewed plans and
+                        repeatable environments for the platforms we build and run.
+                    </p>
+                    <ul class="tools" aria-label="Infrastructure tools and work">
+                        <li class="key">Terraform</li>
+                        <li>Infrastructure as code</li>
+                        <li>Environments</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="technologies" class="section section-alt" aria-labelledby="technologies-heading">
+        <div class="wrap">
+            <div class="section-head">
+                <span class="eyebrow">Technologies</span>
+                <h2 id="technologies-heading">Data platforms we build on</h2>
+                <p>Design and implementation for Apache Kafka, Apache Spark, Apache Flink, Delta Lake and more.</p>
+            </div>
+            <ul class="logos">
+                <li><img class="scaled" src="./logos/kafka.png" alt="Apache Kafka logo" width="332" height="180"/></li>
+                <li><img src="./logos/spark.png" alt="Apache Spark logo" width="376" height="200"/></li>
+                <li><img src="./logos/flink.svg" alt="Apache Flink logo" width="427" height="220"/></li>
+                <li><img class="scaled" src="./logos/delta.png" alt="Delta Lake logo" width="332" height="180"/></li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="approach" class="section" aria-labelledby="approach-heading">
+        <div class="wrap">
+            <div class="section-head">
+                <span class="eyebrow">Approach</span>
+                <h2 id="approach-heading">From design to operations</h2>
+                <p>We stay with the work through each stage, from the first design to day-to-day operations.</p>
+            </div>
+            <ol class="steps">
+                <li>
+                    <h3>Design</h3>
+                    <p>Architecture shaped around your data, your workloads and the risks you need to manage.</p>
+                </li>
+                <li>
+                    <h3>Implementation</h3>
+                    <p>Pipelines, Terraform code and security controls built and tested together.</p>
+                </li>
+                <li>
+                    <h3>Delivery</h3>
+                    <p>Changes rolled out through reviewed, repeatable releases.</p>
+                </li>
+                <li>
+                    <h3>Operations</h3>
+                    <p>Platforms monitored, tuned and retested as they grow.</p>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <section id="contact" class="section" aria-labelledby="contact-heading">
+        <div class="wrap">
+            <div class="contact-card">
+                <div>
+                    <h2 id="contact-heading">Contact us</h2>
+                    <p>
+                        Tell us about your data platform, security testing or infrastructure needs.
+                        Contact us for more information.
+                    </p>
+                </div>
+                <div class="contact-actions">
+                    <a class="btn btn-primary" href="mailto:info@intrepidata.io">Email us</a>
+                    <span class="address"><a href="mailto:info@intrepidata.io">info@intrepidata.io</a></span>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="wrap">
+        <span>&copy; MAR Consulting LLC DBA Intrepidata.io</span>
+        <nav aria-label="Footer">
+            <a href="./privacy-policy/">Privacy Policy</a>
+        </nav>
+    </div>
 </footer>
 </body>
 </html>
