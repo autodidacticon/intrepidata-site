@@ -107,8 +107,8 @@
         .rotator-track { display: block; transition: transform 650ms cubic-bezier(0.65, 0, 0.35, 1); }
         .rotator-item { display: block; height: 1.25em; line-height: 1.25; white-space: nowrap; }
         .motion-toggle {
-            display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.875rem;
-            padding: 0.3125rem 0.75rem; border-radius: 999px; cursor: pointer;
+            display: inline-flex; align-items: center; justify-content: center; margin-top: 0.875rem;
+            width: 1.75rem; height: 1.75rem; padding: 0; border-radius: 999px; cursor: pointer;
             border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.04);
             color: #cbd5e1; font: inherit; font-size: 0.8125rem; font-weight: 500; line-height: 1.2;
         }
@@ -278,14 +278,12 @@
                         </span>
                     </span>
                 </h1>
-                <button type="button" class="motion-toggle" aria-controls="hero-heading" hidden>
+                <button type="button" class="motion-toggle" aria-controls="hero-heading" aria-label="Pause animation" hidden>
                     <svg class="icon-pause" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="2.75" height="9" rx="0.75" fill="currentColor"/><rect x="7.25" y="1.5" width="2.75" height="9" rx="0.75" fill="currentColor"/></svg>
                     <svg class="icon-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.75v8.5a.75.75 0 0 0 1.14.64l6.9-4.25a.75.75 0 0 0 0-1.28l-6.9-4.25A.75.75 0 0 0 3 1.75Z" fill="currentColor"/></svg>
-                    <span class="motion-toggle-label">Pause animation</span>
                 </button>
                 <p class="lede">
-                    Security comes first. We test it with ARTEX and build it into the observability,
-                    data platforms and Terraform infrastructure we design, deliver and operate.
+                    4 disciplines. One approach. Modern software development across all layers.
                 </p>
                 <div class="hero-actions">
                     <a class="btn btn-primary" href="mailto:info@intrepidata.io">Email us</a>
@@ -520,7 +518,6 @@
         const count = items.length - 1;
         const visual = document.querySelector('.hero-visual');
         const cards = visual ? [...visual.querySelectorAll('.stack li')] : [];
-        const label = toggle.querySelector('.motion-toggle-label');
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
         let rotating = false;
         let paused = false;
@@ -573,7 +570,7 @@
         toggle.addEventListener('click', () => {
             paused = !paused;
             toggle.classList.toggle('is-paused', paused);
-            label.textContent = paused ? 'Play animation' : 'Pause animation';
+            toggle.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation');
             if (paused) stopTimer(); else startTimer();
         });
         document.addEventListener('visibilitychange', () => (document.hidden ? stopTimer() : startTimer()));
